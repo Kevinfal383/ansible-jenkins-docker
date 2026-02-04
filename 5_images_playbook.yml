@@ -1,0 +1,21 @@
+---
+- name: Pull  de 5 im_playbook
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: no   # si Docker nécessite sudo
+  vars:
+    docker_images:
+      - alpine:latest
+      - busybox:latest
+      - python:slim
+      - golang:alpine
+      - node:alpine
+
+  tasks:
+    - name: Pull Docker images
+      community.docker.docker_image:
+        name: "{{ item }}"
+        source: pull
+      loop: "{{ docker_images }}"
+
