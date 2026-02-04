@@ -17,7 +17,7 @@ pipeline {
 
         stage('Run Ansible Playbook') {
             steps {
-                sh 'ansible-playbook playbook.yml'
+                sh 'ansible-playbook 5_images_playbook.yml'
             }
         }
     }
